@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "OSRS Hangman"
+version = "1.0.0"
+id = "artifacts/osrs-hangman-web"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21405
+
+[services.development]
+run = "pnpm --filter @workspace/osrs-hangman-web run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/osrs-hangman-web", "run", "build" ]
+publicDir = "artifacts/osrs-hangman-web/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21405"
+BASE_PATH = "/"

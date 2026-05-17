@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: #0d0a06;
+  --color-foreground: #c8a96e;
+
+  --color-primary: #ff981f;
+  --color-primary-foreground: #000000;
+  
+  --color-stone: #1c1208;
+  --color-stone-light: #2a1a08;
+  
+  --color-gold: #ffd700;
+  --color-gold-muted: #8b6914;
+
+  --font-osrs: 'MedievalSharp', serif;
+  --font-pixel: 'Courier New', Courier, monospace; /* simple fallback for pixel feel if needed */
+}
+
+/* Base resets for the dark theme */
+:root {
+  --background: #0d0a06;
+  --foreground: #c8a96e;
+  
+  --card: #1c1208;
+  --card-foreground: #c8a96e;
+
+  --primary: #ff981f;
+  --primary-foreground: #000;
+
+  --border: #3a1e08;
+
+  --radius: 0px;
+}
+
+body {
+  @apply bg-background text-foreground;
+  font-family: var(--font-osrs);
+  background-image: radial-gradient(circle at center, #1a120b 0%, #0d0a06 100%);
+  min-height: 100dvh;
+}
+
+/* OSRS Panel Styles */
+.osrs-panel {
+  background-color: #1c1208;
+  border: 3px solid;
+  border-top-color: #7a5a1a;
+  border-left-color: #7a5a1a;
+  border-bottom-color: #3a1e08;
+  border-right-color: #3a1e08;
+  position: relative;
+  box-shadow: inset 0 0 0 1px #000000;
+}
+
+.osrs-button {
+  background-color: #2a1a08;
+  border: 2px solid;
+  border-top-color: #8b6914;
+  border-left-color: #8b6914;
+  border-bottom-color: #3a1e08;
+  border-right-color: #3a1e08;
+  color: #ff981f;
+  transition: filter 0.1s ease;
+  cursor: pointer;
+}
+
+.osrs-button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+.osrs-button:active:not(:disabled) {
+  border-top-color: #3a1e08;
+  border-left-color: #3a1e08;
+  border-bottom-color: #8b6914;
+  border-right-color: #8b6914;
+}
+
+.osrs-text-gold {
+  color: #ffd700;
+}
+
+.osrs-text-orange {
+  color: #ff981f;
+}
+
+.osrs-text-red {
+  color: #ff0000;
+}
+
+.osrs-header-decorator::before {
+  content: "♦ ";
+  color: #ffd700;
+  font-size: 0.8em;
+  vertical-align: middle;
+}
+.osrs-header-decorator::after {
+  content: " ♦";
+  color: #ffd700;
+  font-size: 0.8em;
+  vertical-align: middle;
+}

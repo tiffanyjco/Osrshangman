@@ -1,5 +1,5 @@
 kind = "mobile"
-previewPath = "/"
+previewPath = "/mobile"
 title = "OSRS Hangman"
 version = "1.0.0"
 id = "artifacts/osrs-hangman"
@@ -12,7 +12,7 @@ version = "1.0.0"
 [[services]]
 ensurePreviewReachable = "/status"
 name = "expo"
-paths = [ "/" ]
+paths = [ "/mobile" ]
 localPort = 20252
 
 [services.development]
@@ -24,4 +24,4 @@ run = [ "pnpm", "--filter", "@workspace/osrs-hangman", "run", "serve" ]
 
 [services.env]
 PORT = "20252"
-BASE_PATH = "/"
+BASE_PATH = "/mobile"
