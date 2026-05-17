@@ -13,62 +13,78 @@ export interface ArmorTier {
   };
 }
 
+const W = "https://oldschool.runescape.wiki/images/";
+
 export const ARMOR_TIERS: ArmorTier[] = [
   {
-    name: "Bronze",
-    color: "#a0522d",
+    name: "Leather",
+    color: "#8b6914",
     minLevel: 1,
     maxLevel: 4,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Bronze_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Bronze_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Bronze_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Bronze_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Bronze_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Bronze_sword.png"
-    }
+      helm:    W + "Leather_cowl.png",
+      body:    W + "Leather_body.png",
+      legs:    W + "Leather_chaps.png",
+      gloves:  W + "Leather_gloves.png",
+      boots:   W + "Leather_boots.png",
+      weapon:  W + "Bronze_dagger.png",
+    },
+  },
+  {
+    name: "Bronze",
+    color: "#a0522d",
+    minLevel: 5,
+    maxLevel: 9,
+    images: {
+      helm:    W + "Bronze_full_helm.png",
+      body:    W + "Bronze_platebody.png",
+      legs:    W + "Bronze_platelegs.png",
+      gloves:  W + "Bronze_gloves.png",
+      boots:   W + "Bronze_boots.png",
+      weapon:  W + "Bronze_sword.png",
+    },
   },
   {
     name: "Iron",
     color: "#787878",
-    minLevel: 5,
-    maxLevel: 9,
+    minLevel: 10,
+    maxLevel: 14,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Iron_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Iron_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Iron_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Iron_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Iron_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Iron_sword.png"
-    }
+      helm:    W + "Iron_full_helm.png",
+      body:    W + "Iron_platebody.png",
+      legs:    W + "Iron_platelegs.png",
+      gloves:  W + "Iron_gloves.png",
+      boots:   W + "Iron_boots.png",
+      weapon:  W + "Iron_sword.png",
+    },
   },
   {
     name: "Steel",
     color: "#b8c0cc",
-    minLevel: 10,
+    minLevel: 15,
     maxLevel: 19,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Steel_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Steel_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Steel_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Steel_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Steel_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Steel_sword.png"
-    }
+      helm:    W + "Steel_full_helm.png",
+      body:    W + "Steel_platebody.png",
+      legs:    W + "Steel_platelegs.png",
+      gloves:  W + "Steel_gloves.png",
+      boots:   W + "Steel_boots.png",
+      weapon:  W + "Steel_sword.png",
+    },
   },
   {
     name: "Black",
-    color: "#1a1a2e",
+    color: "#3a3a5c",
     minLevel: 20,
     maxLevel: 29,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Black_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Black_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Black_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Black_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Black_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Black_sword.png"
-    }
+      helm:    W + "Black_full_helm.png",
+      body:    W + "Black_platebody.png",
+      legs:    W + "Black_platelegs.png",
+      gloves:  W + "Black_gloves.png",
+      boots:   W + "Black_boots.png",
+      weapon:  W + "Black_sword.png",
+    },
   },
   {
     name: "Mithril",
@@ -76,13 +92,13 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 30,
     maxLevel: 39,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Mithril_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Mithril_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Mithril_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Mithril_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Mithril_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Mithril_sword.png"
-    }
+      helm:    W + "Mithril_full_helm.png",
+      body:    W + "Mithril_platebody.png",
+      legs:    W + "Mithril_platelegs.png",
+      gloves:  W + "Mithril_gloves.png",
+      boots:   W + "Mithril_boots.png",
+      weapon:  W + "Mithril_sword.png",
+    },
   },
   {
     name: "Adamant",
@@ -90,13 +106,13 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 40,
     maxLevel: 49,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Adamant_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Adamant_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Adamant_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Adamant_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Adamant_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Adamant_sword.png"
-    }
+      helm:    W + "Adamant_full_helm.png",
+      body:    W + "Adamant_platebody.png",
+      legs:    W + "Adamant_platelegs.png",
+      gloves:  W + "Adamant_gloves.png",
+      boots:   W + "Adamant_boots.png",
+      weapon:  W + "Adamant_sword.png",
+    },
   },
   {
     name: "Rune",
@@ -104,13 +120,13 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 50,
     maxLevel: 59,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Rune_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Rune_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Rune_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Rune_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Rune_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Rune_sword.png"
-    }
+      helm:    W + "Rune_full_helm.png",
+      body:    W + "Rune_platebody.png",
+      legs:    W + "Rune_platelegs.png",
+      gloves:  W + "Rune_gloves.png",
+      boots:   W + "Rune_boots.png",
+      weapon:  W + "Rune_scimitar.png",
+    },
   },
   {
     name: "Dragon",
@@ -118,13 +134,13 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 60,
     maxLevel: 64,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Dragon_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Dragon_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Dragon_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Dragon_gauntlets.png",
-      boots: "https://oldschool.runescape.wiki/images/Dragon_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Dragon_scimitar.png"
-    }
+      helm:    W + "Dragon_full_helm.png",
+      body:    W + "Dragon_platebody.png",
+      legs:    W + "Dragon_platelegs.png",
+      gloves:  W + "Dragon_gloves.png",
+      boots:   W + "Dragon_boots.png",
+      weapon:  W + "Dragon_scimitar.png",
+    },
   },
   {
     name: "Barrows",
@@ -132,13 +148,13 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 65,
     maxLevel: 69,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Dharok%27s_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Dharok%27s_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Dharok%27s_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Barrows_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Steadfast_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Dharok%27s_greataxe.png"
-    }
+      helm:    W + "Dharok%27s_helm.png",
+      body:    W + "Dharok%27s_platebody.png",
+      legs:    W + "Dharok%27s_platelegs.png",
+      gloves:  W + "Barrows_gloves.png",
+      boots:   W + "Steadfast_boots.png",
+      weapon:  W + "Dharok%27s_greataxe.png",
+    },
   },
   {
     name: "Bandos",
@@ -146,27 +162,27 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 70,
     maxLevel: 74,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Neitiznot_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Bandos_chestplate.png",
-      legs: "https://oldschool.runescape.wiki/images/Bandos_tassets.png",
-      gloves: "https://oldschool.runescape.wiki/images/Ferocious_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Bandos_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Bandos_godsword.png"
-    }
+      helm:    W + "Neitiznot_helm.png",
+      body:    W + "Bandos_chestplate.png",
+      legs:    W + "Bandos_tassets.png",
+      gloves:  W + "Ferocious_gloves.png",
+      boots:   W + "Bandos_boots.png",
+      weapon:  W + "Bandos_godsword.png",
+    },
   },
   {
     name: "Torva",
-    color: "#1a0066",
+    color: "#5533cc",
     minLevel: 75,
     maxLevel: 79,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Torva_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Torva_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Torva_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Ferocious_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Primordial_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Scythe_of_vitur.png"
-    }
+      helm:    W + "Torva_full_helm.png",
+      body:    W + "Torva_platebody.png",
+      legs:    W + "Torva_platelegs.png",
+      gloves:  W + "Ferocious_gloves.png",
+      boots:   W + "Primordial_boots.png",
+      weapon:  W + "Scythe_of_vitur.png",
+    },
   },
   {
     name: "Justiciar",
@@ -174,27 +190,27 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 80,
     maxLevel: 84,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Justiciar_faceguard.png",
-      body: "https://oldschool.runescape.wiki/images/Justiciar_chestguard.png",
-      legs: "https://oldschool.runescape.wiki/images/Justiciar_legguards.png",
-      gloves: "https://oldschool.runescape.wiki/images/Ferocious_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Primordial_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Elder_maul.png"
-    }
+      helm:    W + "Justiciar_faceguard.png",
+      body:    W + "Justiciar_chestguard.png",
+      legs:    W + "Justiciar_legguards.png",
+      gloves:  W + "Ferocious_gloves.png",
+      boots:   W + "Primordial_boots.png",
+      weapon:  W + "Elder_maul.png",
+    },
   },
   {
     name: "Inquisitor's",
-    color: "#800040",
+    color: "#cc2266",
     minLevel: 85,
     maxLevel: 89,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Inquisitor%27s_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Inquisitor%27s_hauberk.png",
-      legs: "https://oldschool.runescape.wiki/images/Inquisitor%27s_plateskirt.png",
-      gloves: "https://oldschool.runescape.wiki/images/Ferocious_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Primordial_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Elder_maul.png"
-    }
+      helm:    W + "Inquisitor%27s_helm.png",
+      body:    W + "Inquisitor%27s_hauberk.png",
+      legs:    W + "Inquisitor%27s_plateskirt.png",
+      gloves:  W + "Ferocious_gloves.png",
+      boots:   W + "Primordial_boots.png",
+      weapon:  W + "Elder_maul.png",
+    },
   },
   {
     name: "Crystal",
@@ -202,13 +218,13 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 90,
     maxLevel: 94,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Crystal_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Crystal_body.png",
-      legs: "https://oldschool.runescape.wiki/images/Crystal_legs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Ferocious_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Primordial_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Twisted_bow.png"
-    }
+      helm:    W + "Crystal_helm.png",
+      body:    W + "Crystal_body.png",
+      legs:    W + "Crystal_legs.png",
+      gloves:  W + "Ferocious_gloves.png",
+      boots:   W + "Primordial_boots.png",
+      weapon:  W + "Bow_of_faerdhinen_%28c%29.png",
+    },
   },
   {
     name: "Masori",
@@ -216,16 +232,19 @@ export const ARMOR_TIERS: ArmorTier[] = [
     minLevel: 95,
     maxLevel: 99,
     images: {
-      helm: "https://oldschool.runescape.wiki/images/Torva_full_helm.png",
-      body: "https://oldschool.runescape.wiki/images/Torva_platebody.png",
-      legs: "https://oldschool.runescape.wiki/images/Torva_platelegs.png",
-      gloves: "https://oldschool.runescape.wiki/images/Ferocious_gloves.png",
-      boots: "https://oldschool.runescape.wiki/images/Primordial_boots.png",
-      weapon: "https://oldschool.runescape.wiki/images/Scythe_of_vitur.png"
-    }
-  }
+      helm:    W + "Torva_full_helm.png",
+      body:    W + "Torva_platebody.png",
+      legs:    W + "Torva_platelegs.png",
+      gloves:  W + "Ferocious_gloves.png",
+      boots:   W + "Primordial_boots.png",
+      weapon:  W + "Scythe_of_vitur.png",
+    },
+  },
 ];
 
 export function getArmorTierByLevel(level: number): ArmorTier {
-  return ARMOR_TIERS.find(t => level >= t.minLevel && level <= t.maxLevel) || ARMOR_TIERS[ARMOR_TIERS.length - 1];
+  return (
+    ARMOR_TIERS.find((t) => level >= t.minLevel && level <= t.maxLevel) ||
+    ARMOR_TIERS[ARMOR_TIERS.length - 1]
+  );
 }
