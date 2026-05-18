@@ -13,7 +13,7 @@ export interface ArmorTier {
   };
 }
 
-const W = "https://oldschool.runescape.wiki/images/";
+const W = "https://oldschool.runescape.wiki/w/Special:FilePath/";
 
 export const ARMOR_TIERS: ArmorTier[] = [
   {
