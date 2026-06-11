@@ -5,36 +5,93 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: #0d0a06;
-  --color-foreground: #c8a96e;
-
-  --color-primary: #ff981f;
-  --color-primary-foreground: #000000;
-  
-  --color-stone: #1c1208;
-  --color-stone-light: #2a1a08;
-  
-  --color-gold: #ffd700;
-  --color-gold-muted: #8b6914;
-
-  --font-osrs: 'MedievalSharp', serif;
-  --font-pixel: 'Courier New', Courier, monospace; /* simple fallback for pixel feel if needed */
+/* ── Armor shake animation ──────────────────────────────────────────────────── */
+@keyframes armorShake {
+  0%,100% { transform: translateX(0) rotate(0deg); }
+  15%      { transform: translateX(-5px) rotate(-3deg); }
+  30%      { transform: translateX(5px)  rotate(3deg); }
+  45%      { transform: translateX(-4px) rotate(-2deg); }
+  60%      { transform: translateX(4px)  rotate(2deg); }
+  75%      { transform: translateX(-2px) rotate(-1deg); }
+  90%      { transform: translateX(2px)  rotate(1deg); }
+}
+.armor-shake {
+  animation: armorShake 0.6s ease-in-out;
 }
 
-/* Base resets for the dark theme */
+/* ── Dark theme (default) ─────────────────────────────────────────────────── */
 :root {
-  --background: #0d0a06;
-  --foreground: #c8a96e;
-  
-  --card: #1c1208;
-  --card-foreground: #c8a96e;
+  --bg:       #0d0a06;
+  --fg:       #c8a96e;
+  --card:     #1c1208;
+  --card2:    #150d06;
+  --primary:  #ff981f;
+  --border:   #3a1e08;
+  --border2:  #8b6914;
+  --gold:     #ffd700;
+  --gold-dim: #8b6914;
+  --input-bg: #0d0a06;
+}
 
-  --primary: #ff981f;
+/* ── Light theme ──────────────────────────────────────────────────────────── */
+html.osrs-light {
+  --bg:       #e8dcc0;
+  --fg:       #2a1a04;
+  --card:     #d0be98;
+  --card2:    #c4af88;
+  --primary:  #8b2500;
+  --border:   #8b6914;
+  --border2:  #5a3a00;
+  --gold:     #7a5a10;
+  --gold-dim: #5a3a00;
+  --input-bg: #e0ceaa;
+}
+
+html.osrs-light body {
+  background-color: #e8dcc0 !important;
+  background-image: radial-gradient(circle at center, #d4c49a 0%, #c8b888 100%) !important;
+  color: #2a1a04;
+}
+
+html.osrs-light .osrs-panel {
+  background-color: #d0be98;
+  border-top-color:    #8b6914;
+  border-left-color:   #8b6914;
+  border-bottom-color: #5a3a00;
+  border-right-color:  #5a3a00;
+}
+
+html.osrs-light .osrs-button {
+  background-color: #c4af88;
+  border-top-color:    #8b6914;
+  border-left-color:   #8b6914;
+  border-bottom-color: #5a3a00;
+  border-right-color:  #5a3a00;
+  color: #8b2500;
+}
+
+/* ── Theme ────────────────────────────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary:    var(--primary);
+  --color-primary-foreground: #000000;
+  --color-stone:      var(--card);
+  --color-stone-light:var(--card2);
+  --color-gold:       var(--gold);
+  --color-gold-muted: var(--gold-dim);
+  --font-osrs: 'MedievalSharp', serif;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+:root {
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--card);
+  --card-foreground: var(--fg);
+  --primary: var(--primary);
   --primary-foreground: #000;
-
-  --border: #3a1e08;
-
+  --border: var(--border);
   --radius: 0px;
 }
 
@@ -43,16 +100,17 @@ body {
   font-family: var(--font-osrs);
   background-image: radial-gradient(circle at center, #1a120b 0%, #0d0a06 100%);
   min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* OSRS Panel Styles */
+/* ── OSRS Panel Styles ───────────────────────────────────────────────────── */
 .osrs-panel {
   background-color: #1c1208;
   border: 3px solid;
-  border-top-color: #7a5a1a;
-  border-left-color: #7a5a1a;
+  border-top-color:    #7a5a1a;
+  border-left-color:   #7a5a1a;
   border-bottom-color: #3a1e08;
-  border-right-color: #3a1e08;
+  border-right-color:  #3a1e08;
   position: relative;
   box-shadow: inset 0 0 0 1px #000000;
 }
@@ -60,47 +118,62 @@ body {
 .osrs-button {
   background-color: #2a1a08;
   border: 2px solid;
-  border-top-color: #8b6914;
-  border-left-color: #8b6914;
+  border-top-color:    #8b6914;
+  border-left-color:   #8b6914;
   border-bottom-color: #3a1e08;
-  border-right-color: #3a1e08;
+  border-right-color:  #3a1e08;
   color: #ff981f;
   transition: filter 0.1s ease;
   cursor: pointer;
 }
-
-.osrs-button:hover:not(:disabled) {
-  filter: brightness(1.2);
-}
-
+.osrs-button:hover:not(:disabled) { filter: brightness(1.2); }
 .osrs-button:active:not(:disabled) {
-  border-top-color: #3a1e08;
-  border-left-color: #3a1e08;
+  border-top-color:    #3a1e08;
+  border-left-color:   #3a1e08;
   border-bottom-color: #8b6914;
-  border-right-color: #8b6914;
+  border-right-color:  #8b6914;
 }
 
-.osrs-text-gold {
-  color: #ffd700;
+.osrs-text-gold    { color: #ffd700; }
+.osrs-text-orange  { color: #ff981f; }
+.osrs-text-red     { color: #ff0000; }
+
+.osrs-header-decorator::before { content: "♦ "; color: #ffd700; font-size: 0.8em; vertical-align: middle; }
+.osrs-header-decorator::after  { content: " ♦"; color: #ffd700; font-size: 0.8em; vertical-align: middle; }
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d0a06; }
+::-webkit-scrollbar-thumb { background: #3a1e08; border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: #8b6914; }
+
+/* ── Range input ──────────────────────────────────────────────────────────── */
+input[type=range] {
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 0;
+  cursor: pointer;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #8b6914;
+  border: 2px solid #ffd700;
+  border-radius: 0;
+  cursor: pointer;
+}
+input[type=range]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #8b6914;
+  border: 2px solid #ffd700;
+  border-radius: 0;
+  cursor: pointer;
 }
 
-.osrs-text-orange {
-  color: #ff981f;
-}
-
-.osrs-text-red {
-  color: #ff0000;
-}
-
-.osrs-header-decorator::before {
-  content: "♦ ";
-  color: #ffd700;
-  font-size: 0.8em;
-  vertical-align: middle;
-}
-.osrs-header-decorator::after {
-  content: " ♦";
-  color: #ffd700;
-  font-size: 0.8em;
-  vertical-align: middle;
+/* ── Responsive helpers ───────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .osrs-panel { border-width: 2px; }
 }

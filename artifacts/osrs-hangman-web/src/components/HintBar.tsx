@@ -26,20 +26,20 @@ function HintButton({ icon, label, cost, coins, active, onClick, disabled }: Hin
   return (
     <button
       onClick={onClick}
-      disabled={disabled || !canAfford || active}
+      disabled={disabled || !canAfford || !!active}
       title={`${label} — ${cost} coins`}
-      className={`flex flex-col items-center gap-1 px-3 py-2 border transition-all duration-150 select-none
-        ${active
+      className={[
+        'flex flex-col items-center gap-0.5 px-3 py-2 border transition-all duration-150 select-none',
+        active
           ? 'border-[#3a8c3a] bg-[#0d1f0d] shadow-[0_0_8px_rgba(58,140,58,0.4)]'
           : canAfford && !disabled
-            ? 'border-[#3a1e08] bg-[#150d06] hover:border-[#8b6914] hover:bg-[#1c1208] active:scale-95'
-            : 'border-[#1a0e04] bg-[#0d0a06] opacity-40 cursor-not-allowed'
-        }`}
+            ? 'border-[#3a1e08] bg-[#150d06] hover:border-[#8b6914] hover:bg-[#1c1208] active:scale-95 cursor-pointer'
+            : 'border-[#1a0e04] bg-[#0d0a06] opacity-40 cursor-not-allowed',
+      ].join(' ')}
     >
       <div className="w-7 h-7 relative flex items-center justify-center">
         <img
-          src={icon}
-          alt={label}
+          src={icon} alt={label}
           className="w-full h-full object-contain"
           onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
         />
@@ -53,22 +53,25 @@ function HintButton({ icon, label, cost, coins, active, onClick, disabled }: Hin
 export function HintBar({ coins, freeTryActive, onBomb, onMagnify, onFreeTry, disabled }: HintBarProps) {
   return (
     <div className="flex items-center justify-center gap-2">
+      {/* Bomb: Fire Rune icon */}
       <HintButton
-        icon={W + "Cannonball.png"}
+        icon={W + "Fire_rune.png"}
         label="Bomb"
         cost={25}
         coins={coins}
         onClick={onBomb}
         disabled={disabled}
       />
+      {/* Reveal: Monster Examine spell icon */}
       <HintButton
-        icon={W + "Magnifying_glass.png"}
-        label="Reveal"
+        icon={W + "Monster_Examine.png"}
+        label="Inspect"
         cost={20}
         coins={coins}
         onClick={onMagnify}
         disabled={disabled}
       />
+      {/* Free Try: Ring of Life */}
       <HintButton
         icon={W + "Ring_of_life.png"}
         label="Free Try"
